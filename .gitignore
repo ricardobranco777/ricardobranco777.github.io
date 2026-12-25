@@ -1,0 +1,4 @@
+# Hugo build output (deployed through GitHub Actions)
+/blog/public/
+/blog/resources/_gen/
+/blog/.hugo_build.lock
