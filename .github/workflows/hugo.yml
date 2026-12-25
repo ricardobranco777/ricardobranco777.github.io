@@ -1,0 +1,48 @@
+name: Hugo blog
+
+on:
+  push:
+    branches: ['**']
+    paths:
+      - '.gitmodules'
+      - '.github/workflows/hugo.yml'
+      - 'blog/**'
+  pull_request:
+    branches: [master]
+    paths:
+      - '.gitmodules'
+      - '.github/workflows/hugo.yml'
+      - 'blog/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: latest
+      - run: hugo --source blog --minify
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: blog/public
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
