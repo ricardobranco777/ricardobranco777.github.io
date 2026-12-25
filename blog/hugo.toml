@@ -1,0 +1,4 @@
+baseURL = 'https://ricardobranco777.github.io/'
+locale = 'en-us'
+title = 'Ricardo Branco'
+theme = 'PaperMod'
